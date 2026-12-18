@@ -21,6 +21,10 @@ def main() -> None:
         raise ValueError(f"status line is {len(line)} characters, gate is 1-160")
     if "\n" in line or "\r" in line:
         raise ValueError("status line must be a single line")
+    if line != " ".join(line.split()):
+        raise ValueError("status line must use single spaces, no stray whitespace")
+    if not line.isprintable():
+        raise ValueError("status line must be printable text")
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(line + "\n", encoding="utf-8")
 
